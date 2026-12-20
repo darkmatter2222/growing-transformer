@@ -49,12 +49,27 @@ class Config:
     threads: int = 4
     shift_at: int = 0
     shift_pairs: int = 16
+    architecture: str = "dense"
+    fan_in: int = 32
+    fan_out: int = 32
+    splits_per_check: int = 1
+    specialization_noise: float = 0.002
+    topology: str | None = None
 
     def validate(self):
         assert self.task in {"recall", "noise", "copy", "reverse", "tinystories"}
         assert self.policy in {"fixed", "adaptive", "scheduled", "random", "replay", "random_replay"}
         assert self.initializer in {"zero", "split", "random"}
         assert self.precision in {"fp32", "bf16"}
+        assert self.architecture in {"dense", "lineage"}
+        if self.architecture == "lineage":
+            assert 1 <= self.fan_in <= self.dim and 1 <= self.fan_out <= self.dim
+            assert self.initializer == "split", "Lineage growth always splits a parent; zero-add is a different experiment"
+            assert self.increment == 1, "Use splits_per_check for one or a few individual births"
+            assert 1 <= self.splits_per_check <= 4
+            assert self.specialization_noise >= 0
+            if self.topology:
+                assert self.policy == "fixed", "Imported final graphs are a fixed-from-scratch control"
         assert self.dim % self.heads == 0
         for key in ("layers", "heads", "width", "seq_len", "batch", "accumulation", "steps", "increment", "check_every", "cooldown", "patience", "probe_tokens", "eval_every", "eval_batches", "log_every", "checkpoint_every"):
             assert getattr(self, key) > 0, key
@@ -84,3 +99,4 @@ def load(path, overrides=()):
             pass
         values[key] = value
     return Config(**values).validate()
+

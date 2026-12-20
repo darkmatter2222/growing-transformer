@@ -1,5 +1,35 @@
 # Growing Transformer
 
+## Current experiment: individual neurons inherit and split
+
+**Start here:** [Individual-neuron experiment and commands](docs/NEURON_SPLITTING.md).
+Branch: `feature/neuron-lineage-splitting`, based on the existing TinyStories campaign.
+
+The new `architecture=lineage` transformer stores explicit sparse connections and
+persistent neuron identities. During training, a per-neuron pressure rule chooses
+one parent. Two children inherit its connections and share its output weights;
+the other neurons and layers remain unchanged at that split. Training continues
+with migrated Adam state. Children subsequently specialize on those same edges.
+
+- [Full design, TinyStories reuse, hypotheses N0–N6, bounded 5090 commands](docs/NEURON_SPLITTING.md)
+- [Prompt to give the other AI](examples/NEURON_COORDINATOR_PROMPT.md)
+- [Implementation validation and GPU work remaining](docs/NEURON_VALIDATION.md)
+- [Default experiment config](configs/neuron_tinystories.json)
+
+```bash
+python -m growlab.doctor --device cuda --architecture lineage
+python -m pytest -q
+python -m growlab.neuron_suite --tier smoke --out runs/neuron-smoke --hours 0.1 --execute
+```
+
+Use `growlab.neuron_suite` for the new pilot/core/screen and `NEURON_REPORT.md`
+for its results. Reuse the same prepared TinyStories data. The sections below
+document the original dense expansion harness and remain for reproducibility;
+its zero-add primary mechanism and H-series results do not test neuron-lineage
+splitting. No GPU quality improvement is established for the new mechanism yet.
+
+## Original dense expansion harness (v1)
+
 A single-GPU research kit for **online, locally triggered transformer growth**.
 Start with small feed-forward blocks. During the existing training run, measure
 local training signals, add internal dimensions to a selected block, and continue
@@ -373,3 +403,4 @@ The CUDA-specific test exercises BF16 backward across multiple growth events.
 The contribution being tested here is a specific local trigger and execution
 recipe. Success on these benchmarks would support that bounded claim, not prove
 that arbitrary models should grow forever or that all learning is structural growth.
+

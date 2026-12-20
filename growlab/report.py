@@ -60,12 +60,14 @@ def build(root):
                                            ("H3", "random_replay", "Chosen growth locations improve quality over budget-matched random locations")]:
             diffs, final, excluded, seen_seeds = [], True, [], set()
             for name, (s, c, t) in records.items():
-                if c["task"] != task or not name.endswith("/adaptive"):
+                if c["task"] != task or not name.endswith("/adaptive") or c.get("architecture", "dense") != "dense":
                     continue
                 other = name.rsplit("/", 1)[0] + "/" + baseline
                 if other not in records:
                     continue
                 bs, bc, bt = records[other]
+                if bc.get("architecture", "dense") != "dense":
+                    continue
                 keys = ["task", "seed", "seq_len", "vocab", "layers", "dim", "heads", "steps", "lr", "lr_warmup", "batch", "accumulation", "precision", "data_dir", "shift_at"]
                 comparable = all(c[k] == bc[k] for k in keys) and s["status"] == bs["status"] == "completed" and s["processed_tokens"] == bs["processed_tokens"]
                 if hid == "H3":
@@ -140,3 +142,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+

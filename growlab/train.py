@@ -15,6 +15,9 @@ from torch.nn import functional as F
 
 from .config import load
 from .controller import Controller
+from .neuron_controller import NeuronController
+from .lineage import export_topology
+from .lineage_training import advance, diagnostics
 from .data import Batches
 from .model import Decoder, grow
 
@@ -107,13 +110,14 @@ def run(c, out, resume=False, stop_after=None):
     torch.manual_seed(c.seed)
     if c.device.startswith("cuda"):
         torch.cuda.manual_seed_all(c.seed)
-    batches, control = Batches(c), Controller(c)
+    batches = Batches(c)
+    control = NeuronController(c) if c.architecture == "lineage" else Controller(c)
     state = None
     if resume:
         # Load only checkpoints created by this trusted local harness.
         state = torch.load(out / "last.pt", map_location="cpu", weights_only=False)
         allowed = {"max_hours", "steps", "device", "log_every", "checkpoint_every", "threads"}
-        changes = [k for k, v in asdict(c).items() if k not in allowed and v != state["config"][k]]
+        changes = [k for k, v in asdict(c).items() if k not in allowed and v != state["config"].get(k, getattr(type(c)(), k))]
         if changes:
             raise ValueError(f"Resume config mismatch: {changes}")
         if c.task == "tinystories" and json.loads((out / "data_manifest.json").read_text()) != batches.manifest:
@@ -137,7 +141,7 @@ def run(c, out, resume=False, stop_after=None):
         if c.steps > start:
             for name in ["test.json", "validation.json"]:
                 (out / name).unlink(missing_ok=True)
-        for name in ["metrics.jsonl", "events.jsonl", "decisions.jsonl"]:
+        for name in ["metrics.jsonl", "events.jsonl", "decisions.jsonl", "specialization.jsonl"]:
             path = out / name
             if path.exists():
                 records = [json.loads(s) for s in path.read_text().splitlines() if s]
@@ -151,7 +155,10 @@ def run(c, out, resume=False, stop_after=None):
     if c.replay:
         for line in Path(c.replay).read_text().splitlines():
             event = json.loads(line)
-            replay[event["step"]] = event
+            if c.architecture == "lineage":
+                replay.setdefault(event["step"], []).append(event)
+            else:
+                replay[event["step"]] = event
     sync(c.device)
     began = time.perf_counter()
     status, step = "completed", start
@@ -180,47 +187,50 @@ def run(c, out, resume=False, stop_after=None):
                 targets += int((y != -100).sum())
                 parameter_tokens += current_count * x.numel()
             if probe:
-                control.observe([b.ff.statistics for b in model.blocks])
+                control.observe(model if c.architecture == "lineage" else [b.ff.statistics for b in model.blocks])
             norm = torch.nn.utils.clip_grad_norm_(model.parameters(), c.clip, error_if_nonfinite=True)
             for group in optimizer.param_groups:
                 group["lr"] = c.lr * min(1.0, step / max(c.lr_warmup, 1))
             optimizer.step()
             optimizer.zero_grad(set_to_none=True)
             model.set_probe(False, c.probe_tokens)
-            layer, amount = None, c.increment
-            if step in replay and "replay" in c.policy:
-                event = replay[step]
-                amount = event["amount"]
-                available = [i for i, w in enumerate(model.widths) if w + amount <= c.max_width]
-                if c.policy == "random_replay":
-                    if not available:
-                        raise RuntimeError("Replay cannot match growth budget")
-                    layer = control.rng.choice(available)
-                else:
-                    layer = event["layer"]
-            elif step % c.check_every == 0:
-                layer = control.choose(step, model.widths)
-            if step % c.check_every == 0:
-                append(out / "decisions.jsonl", {"step": step, "scores": control.scores[:], "streak": control.streak[:], "selected_layer": layer, "widths": model.widths})
-            if layer is not None:
-                before = model.widths
-                amount = min(amount, c.max_width - before[layer])
-                if c.initializer == "split":
-                    amount = min(amount, before[layer])
-                extra = amount * (2 * c.dim + 1)
-                if amount > 0 and model.parameter_count() + extra <= c.max_parameters:
-                    # Diagnostic on training inputs; never used as an acceptance test.
-                    with torch.no_grad(), autocast(c):
-                        reference = model(x[:1]).float()
-                    amount = grow(model, optimizer, layer, amount, c.initializer, c.split_noise)
-                    with torch.no_grad(), autocast(c):
-                        drift = float((model(x[:1]).float() - reference).abs().max())
-                    append(out / "events.jsonl", {"step": step, "layer": layer, "amount": amount, "before": before,
-                           "after": model.widths, "score": control.scores[layer], "initializer": c.initializer,
-                           "max_logit_drift": drift, "parameters": model.parameter_count()})
-                    control.accepted(step, layer)
-                elif "replay" in c.policy:
-                    raise RuntimeError("Replay cannot match parameter budget")
+            if c.architecture == "lineage":
+                advance(model, optimizer, control, c, step, x, replay, out)
+            else:
+                layer, amount = None, c.increment
+                if step in replay and "replay" in c.policy:
+                    event = replay[step]
+                    amount = event["amount"]
+                    available = [i for i, w in enumerate(model.widths) if w + amount <= c.max_width]
+                    if c.policy == "random_replay":
+                        if not available:
+                            raise RuntimeError("Replay cannot match growth budget")
+                        layer = control.rng.choice(available)
+                    else:
+                        layer = event["layer"]
+                elif step % c.check_every == 0:
+                    layer = control.choose(step, model.widths)
+                if step % c.check_every == 0:
+                    append(out / "decisions.jsonl", {"step": step, "scores": control.scores[:], "streak": control.streak[:], "selected_layer": layer, "widths": model.widths})
+                if layer is not None:
+                    before = model.widths
+                    amount = min(amount, c.max_width - before[layer])
+                    if c.initializer == "split":
+                        amount = min(amount, before[layer])
+                    extra = amount * (2 * c.dim + 1)
+                    if amount > 0 and model.parameter_count() + extra <= c.max_parameters:
+                        # Diagnostic on training inputs; never used as an acceptance test.
+                        with torch.no_grad(), autocast(c):
+                            reference = model(x[:1]).float()
+                        amount = grow(model, optimizer, layer, amount, c.initializer, c.split_noise)
+                        with torch.no_grad(), autocast(c):
+                            drift = float((model(x[:1]).float() - reference).abs().max())
+                        append(out / "events.jsonl", {"step": step, "layer": layer, "amount": amount, "before": before,
+                               "after": model.widths, "score": control.scores[layer], "initializer": c.initializer,
+                               "max_logit_drift": drift, "parameters": model.parameter_count()})
+                        control.accepted(step, layer)
+                    elif "replay" in c.policy:
+                        raise RuntimeError("Replay cannot match parameter budget")
             sync(c.device)
             step_seconds = time.perf_counter() - step_started
             elapsed = previous_elapsed + time.perf_counter() - began
@@ -233,6 +243,8 @@ def run(c, out, resume=False, stop_after=None):
                           "parameters": model.parameter_count(), "widths": model.widths, "peak_vram_gb": peak,
                           "step_seconds": step_seconds, "tokens_per_second": c.batch * c.seq_len * c.accumulation / step_seconds,
                           "gradient_norm": float(norm)}
+                if c.architecture == "lineage":
+                    record["lineage"] = diagnostics(model)
                 if step % c.eval_every == 0 or step == c.steps:
                     record["validation"] = evaluate(model, c, step=step)
                     if c.shift_at and step >= c.shift_at:
@@ -257,6 +269,10 @@ def run(c, out, resume=False, stop_after=None):
                "processed_tokens": processed, "target_tokens": targets, "parameter_tokens": parameter_tokens,
                "elapsed_seconds": previous_elapsed + time.perf_counter() - began,
                "validation": final_validation, "seed": c.seed, "task": c.task, "policy": c.policy}
+    summary["architecture"] = c.architecture
+    if c.architecture == "lineage":
+        summary["lineage"] = diagnostics(model)
+        write_json(out / "topology.json", export_topology(model))
     write_json(out / "summary.json", summary)
     return summary
 
@@ -274,3 +290,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+

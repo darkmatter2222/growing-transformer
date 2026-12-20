@@ -11,6 +11,7 @@ def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--device", default="cuda")
     p.add_argument("--allow-other-gpu", action="store_true")
+    p.add_argument("--architecture", choices=["dense", "lineage"], default="dense")
     a = p.parse_args()
     report = {"python": platform.python_version(), "torch": torch.__version__, "runtime": torch.version.cuda, "device": a.device}
     if a.device.startswith("cuda"):
@@ -24,23 +25,32 @@ def main():
                       free_gb=torch.cuda.mem_get_info()[0] / 1024**3)
         if not torch.cuda.is_bf16_supported():
             raise SystemExit("BF16 unsupported")
-    c = Config(device=a.device, dim=32, layers=2, heads=2, width=16, seq_len=32, pairs=4)
+    c = Config(device=a.device, dim=32, layers=2, heads=2, width=16, seq_len=32, pairs=4,
+               architecture=a.architecture, initializer="split" if a.architecture == "lineage" else "zero",
+               increment=1, fan_in=8, fan_out=8)
     model = Decoder(c).to(a.device)
     optimizer = torch.optim.AdamW(model.parameters())
     from .train import autocast
-    for _ in range(2):
+    for step in range(1, 4):
         x = torch.randint(c.vocab, (2, 32), device=a.device)
         with autocast(c):
             loss = model(x).float().square().mean()
         loss.backward()
         optimizer.step()
         optimizer.zero_grad(set_to_none=True)
-        grow(model, optimizer, 0, 4)
+        if c.architecture == "lineage":
+            ff = model.blocks[0].ff
+            ff.specialize(step, c.specialization_noise)
+            ff.split(optimizer, int(ff.ids[0]), step, c.specialization_noise)
+        else:
+            grow(model, optimizer, 0, 4)
     if a.device.startswith("cuda"):
         torch.cuda.synchronize()
     report["forward_backward_growth"] = "passed"
+    report["architecture"] = c.architecture
     print(json.dumps(report, indent=2))
 
 
 if __name__ == "__main__":
     main()
+

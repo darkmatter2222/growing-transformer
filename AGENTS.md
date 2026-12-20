@@ -1,5 +1,38 @@
 # Autonomous execution instructions
 
+## Current priority: inherited-edge individual-neuron splitting
+
+Ryan's current request supersedes the original zero-add primary experiment.
+Use branch `feature/neuron-lineage-splitting`, based on `campaign/tinystories-growth`.
+Read `docs/NEURON_SPLITTING.md`, `docs/NEURON_VALIDATION.md` and
+`examples/NEURON_COORDINATOR_PROMPT.md` before execution. Use
+`configs/neuron_tinystories.json`, `growlab.neuron_suite`, `growlab.neuron_finalize`
+and `growlab.neuron_report`. Current hypotheses are **N0–N6**, not the original H set.
+
+The treatment must split individual identified FFN neurons, inherit only their
+existing incoming/outgoing edges, retire parent IDs, retain ancestry and pending
+specialization across checkpoints, and leave unrelated neurons unchanged at birth.
+Default one split per ten optimizer steps when the per-neuron rule qualifies;
+`splits_per_check` permits a few. Do not replace this with whole-layer expansion,
+new dense edges, post-training architecture search, or validation acceptance tests.
+Dense GEMM execution of sparse edge parameters is intentional for this prototype;
+do not claim sparse CUDA acceleration or that descendants acquire new neighbors.
+
+The primary initializer is an exactly inherited split, followed by separately logged
+symmetry breaking after the first child update. Zero-noise twins, matched random
+births, exact replay, scheduled splitting, fixed small, and final-edge-graph static
+controls are required. Keep legacy tests and results, but do not reinterpret them
+as evidence for this treatment. Save new results in `runs/neuron-*` and use a new
+`PREREGISTRATION_NEURONS.md`. Reuse the prior TinyStories tokenizer and manifest.
+Disclose previous test-set inspection; new seeds do not make that holdout untouched.
+
+Run `growlab.doctor --architecture lineage` and the CUDA lineage test on the 5090.
+The CPU development results are not GPU verification. Continue the resource and
+recovery rules below: at most 12 GPU wall-hours in total, sequential jobs, no
+automatic killing of workloads, no repeated approval prompts for authorized runs.
+Produce a measured N0–N6 final report even if the hypothesis fails or remains
+inconclusive. Follow the v2 document wherever legacy instructions below conflict.
+
 ## Goal
 
 Test whether local online FFN growth helps a small transformer learn more effectively.
@@ -74,8 +107,9 @@ invent access, substitute another machine silently, or claim unexecuted jobs pas
   state, CPU/CUDA RNG, token counters, and resource counters together.
 - The current disagreement score is an unvalidated dispersion heuristic. It can
   respond to label noise and does not establish information density or true saturation.
-- Keep the zero-output addition as the primary mechanism. Split/random are ablations.
-  Do not silently claim exact preservation for perturbed splits or BF16 rounding.
+- Current primary mechanism is inherited-edge neuron splitting, with separate delayed
+  specialization. Zero-output addition remains the legacy v1 mechanism only.
+  Do not claim exact preservation for perturbed splits or BF16 rounding.
 - Report zero growth, growth to the cap, divergence, slowdowns and negative results.
 - Primary comparison: 0.02 nats/token minimum practical loss reduction, paired by
   seed, at least five seeds for confirmation; 95% paired bootstrap intervals.
@@ -143,3 +177,4 @@ The final answer to Ryan must include:
 Automatic REPORT.md covers only part of the interpretation. Read the actual curves,
 events and campaign statuses, and finish the narrative. If the growth mechanism
 doesn't help, that is a valid and useful outcome.
+

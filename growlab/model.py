@@ -1,5 +1,7 @@
 """A causal decoder with physically resized FFNs and AdamW state migration."""
 import math
+import json
+from pathlib import Path
 import torch
 from torch import nn
 from torch.nn import functional as F
@@ -35,14 +37,18 @@ class FeedForward(nn.Module):
 
 
 class Block(nn.Module):
-    def __init__(self, dim, heads, width):
+    def __init__(self, dim, heads, width, config=None, index=0):
         super().__init__()
         self.heads = heads
         self.norm1 = nn.LayerNorm(dim)
         self.qkv = nn.Linear(dim, 3 * dim)
         self.out = nn.Linear(dim, dim)
         self.norm2 = nn.LayerNorm(dim)
-        self.ff = FeedForward(dim, width)
+        if config is not None and config.architecture == "lineage":
+            from .lineage import LineageFFN
+            self.ff = LineageFFN(dim, width, config.fan_in, config.fan_out, config.seed + 104729 * (index + 1))
+        else:
+            self.ff = FeedForward(dim, width)
 
     def forward(self, x):
         b, t, d = x.shape
@@ -55,12 +61,21 @@ class Block(nn.Module):
 class Decoder(nn.Module):
     def __init__(self, config, widths=None):
         super().__init__()
+        topology = None
+        if config.architecture == "lineage" and config.topology and widths is None:
+            topology = json.loads(Path(config.topology).read_text())
+            if topology.get("format") != "lineage-v1" or len(topology["layers"]) != config.layers:
+                raise ValueError("Incompatible topology format or layer count")
+            widths = [len(t["ids"]) for t in topology["layers"]]
         widths = widths or config.widths or [config.width] * config.layers
         self.token = nn.Embedding(config.vocab, config.dim)
         self.position = nn.Embedding(config.seq_len, config.dim)
-        self.blocks = nn.ModuleList([Block(config.dim, config.heads, w) for w in widths])
+        self.blocks = nn.ModuleList([Block(config.dim, config.heads, w, config, i) for i, w in enumerate(widths)])
         self.norm = nn.LayerNorm(config.dim)
         self.apply(self._initialize)
+        if topology:
+            for b, graph in zip(self.blocks, topology["layers"]):
+                b.ff.import_topology(graph)
 
     @staticmethod
     def _initialize(module):
@@ -71,7 +86,7 @@ class Decoder(nn.Module):
 
     @property
     def widths(self):
-        return [b.ff.up.out_features for b in self.blocks]
+        return [b.ff.width if hasattr(b.ff, "width") else b.ff.up.out_features for b in self.blocks]
 
     def forward(self, tokens):
         x = self.token(tokens) + self.position(torch.arange(tokens.shape[1], device=tokens.device))
@@ -164,3 +179,4 @@ def grow(model, optimizer, layer, amount, initializer="zero", noise=0.01):
     ff.up, ff.down = up, down
     ff.statistics = None
     return amount
+
