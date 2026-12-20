@@ -1,0 +1,30 @@
+[
+  {
+    "id": "H1",
+    "task": "tinystories",
+    "description": "Online growth improves final quality over the fixed seed architecture",
+    "status": "SUPPORTED on this benchmark/budget",
+    "n": 5,
+    "mean_loss_improvement": 0.07755505442619323,
+    "ci95": [
+      0.0762288361787796,
+      0.07885353565216065
+    ],
+    "split": "test",
+    "excluded": []
+  },
+  {
+    "id": "H3",
+    "task": "tinystories",
+    "description": "Chosen growth locations improve quality over budget-matched random locations",
+    "status": "NOT SUPPORTED at the preregistered practical-effect threshold",
+    "n": 5,
+    "mean_loss_improvement": -0.001053217053413391,
+    "ci95": [
+      -0.009502843022346497,
+      0.004035100340843201
+    ],
+    "split": "test",
+    "excluded": []
+  }
+]

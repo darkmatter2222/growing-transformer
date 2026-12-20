@@ -21,11 +21,15 @@ def base(task, seed, device, data_dir):
     return c
 
 
-def plan(tier, tasks, seeds, device, data_dir):
+def plan(tier, tasks, seeds, device, data_dir, width=None):
     jobs = []
     for task in tasks:
         for seed in seeds:
             c = base(task, seed, device, data_dir)
+            if tier == "core" and width is not None:
+                # Follow-up condition: rebuild every core arm from a smaller baseline FFN width.
+                # The 'large' arm still pins width=max_width below, so it is unaffected.
+                c = replace(c, width=width)
             if tier == "smoke":
                 c = replace(c, layers=2, dim=32, heads=2, width=8, max_width=24, increment=4, batch=2,
                             steps=8, check_every=2, grow_after=2, cooldown=2, patience=1, ema=0.0,
@@ -64,6 +68,7 @@ def main():
     p.add_argument("--seeds", nargs="+", type=int, default=[17])
     p.add_argument("--device", default="cuda")
     p.add_argument("--data-dir", default="data/tinystories")
+    p.add_argument("--width", type=int, default=None, help="Override the baseline FFN width for the core tier (follow-up conditions only)")
     p.add_argument("--out", required=True)
     p.add_argument("--hours", type=float, default=4.0)
     p.add_argument("--run-hours", type=float, default=0.5)
@@ -72,7 +77,7 @@ def main():
     a = p.parse_args()
     assert a.hours > 0 and a.run_hours > 0
     root = Path(a.out)
-    jobs = plan(a.tier, a.tasks, a.seeds, a.device, a.data_dir)
+    jobs = plan(a.tier, a.tasks, a.seeds, a.device, a.data_dir, a.width)
     print(json.dumps({"jobs": len(jobs), "campaign_hours": a.hours, "run_hours": a.run_hours,
                       "plan": [{"name": n, "dependency": d, "config": asdict(c)} for n, c, d in jobs]}, indent=2))
     if not a.execute:
