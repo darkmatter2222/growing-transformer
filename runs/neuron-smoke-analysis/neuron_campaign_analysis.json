@@ -1,0 +1,194 @@
+{
+  "root": "runs\\neuron-smoke",
+  "task": "recall",
+  "seeds": [
+    17
+  ],
+  "integrity": {
+    "statuses": {
+      "adaptive": {
+        "completed": 1
+      },
+      "replay": {
+        "completed": 1
+      },
+      "random_replay": {
+        "completed": 1
+      },
+      "final_static": {
+        "completed": 1
+      }
+    },
+    "unique_data_manifests": 0,
+    "processed_token_mismatches": [
+      [
+        17,
+        "adaptive",
+        256
+      ],
+      [
+        17,
+        "final_static",
+        256
+      ],
+      [
+        17,
+        "random_replay",
+        256
+      ],
+      [
+        17,
+        "replay",
+        256
+      ]
+    ],
+    "replay_matching": {
+      "17": {
+        "adaptive_splits": 4,
+        "replay": {
+          "splits": 4,
+          "birth_steps_match": true,
+          "parameter_tokens_match": true,
+          "specialization_entries": 3,
+          "sibling_distance": 0.0032308836234733462
+        },
+        "random_replay": {
+          "splits": 4,
+          "birth_steps_match": true,
+          "parameter_tokens_match": true,
+          "specialization_entries": 3,
+          "sibling_distance": 0.002577141004924973,
+          "parent_overlap_with_adaptive": 0.0
+        }
+      }
+    }
+  },
+  "contrasts": {
+    "N1_small": {
+      "baseline": "small",
+      "n": 0,
+      "differences": [],
+      "mean": null,
+      "ci95": null,
+      "verdict": "INCONCLUSIVE: exploratory/insufficient independent seeds or final test missing",
+      "excluded": [
+        [
+          17,
+          "missing arm"
+        ]
+      ],
+      "split": "validation"
+    },
+    "N2_random_replay": {
+      "baseline": "random_replay",
+      "n": 1,
+      "differences": [
+        -2.86102294921875e-06
+      ],
+      "mean": -2.86102294921875e-06,
+      "ci95": null,
+      "verdict": "INCONCLUSIVE: exploratory/insufficient independent seeds or final test missing",
+      "excluded": [],
+      "split": "validation"
+    },
+    "N3_symmetric_replay": {
+      "baseline": "symmetric_replay",
+      "n": 0,
+      "differences": [],
+      "mean": null,
+      "ci95": null,
+      "verdict": "INCONCLUSIVE: exploratory/insufficient independent seeds or final test missing",
+      "excluded": [
+        [
+          17,
+          "missing arm"
+        ]
+      ],
+      "split": "validation"
+    },
+    "replay_exact": {
+      "baseline": "replay",
+      "n": 1,
+      "differences": [
+        0.0
+      ],
+      "mean": 0.0,
+      "ci95": null,
+      "verdict": "INCONCLUSIVE: exploratory/insufficient independent seeds or final test missing",
+      "excluded": [],
+      "split": "validation"
+    },
+    "scheduled": {
+      "baseline": "scheduled",
+      "n": 0,
+      "differences": [],
+      "mean": null,
+      "ci95": null,
+      "verdict": "INCONCLUSIVE: exploratory/insufficient independent seeds or final test missing",
+      "excluded": [
+        [
+          17,
+          "missing arm"
+        ]
+      ],
+      "split": "validation"
+    },
+    "N4_final_static": {
+      "pairs": [
+        {
+          "seed": 17,
+          "topology_equal": true,
+          "adaptive_test": null,
+          "final_static_test": null,
+          "adaptive_val": 3.424441337585449,
+          "final_static_val": 3.479954957962036,
+          "adaptive_parameter_tokens": 852352,
+          "final_static_parameter_tokens": 858112,
+          "adaptive_seconds": 0.5303783998824656,
+          "final_static_seconds": 0.36281080008484423
+        }
+      ],
+      "note": "descriptive; not token-matched; denser final graph is not an equivalent control"
+    }
+  },
+  "growth": {
+    "17": {
+      "splits": 4,
+      "first_split_step": 2,
+      "last_split_step": 8,
+      "final_widths": [
+        11,
+        13
+      ],
+      "cap_blocks": [],
+      "pending_final_birth": true,
+      "specialized_children": 3,
+      "max_birth_drift": 0.0,
+      "mean_birth_drift": 0.0,
+      "sibling_distance": 0.0032308836234733462,
+      "live_neurons": 24,
+      "parameters": 3352,
+      "max_parameters_seen": 3352,
+      "splits_per_layer": {
+        "0": 1,
+        "1": 3
+      },
+      "delta_norm_mean": 0.0021538614916304746,
+      "delta_norm_max": 0.002595678437501192
+    }
+  },
+  "trigger_quality": {
+    "17": {
+      "checks": 4,
+      "checks_with_selection": 4,
+      "checks_skipped_no_qualifying_neuron": 0,
+      "selection_rate": 1.0,
+      "selected_events_missing_from_log": 0,
+      "selected_score_mean": 0.9196933060884476,
+      "eligible_pool_score_mean": 0.8209654201821583,
+      "selected_rank_among_pool_mean": 1.0,
+      "selected_score_percentile_mean": 1.0,
+      "selected_above_threshold_fraction": 1.0
+    }
+  }
+}

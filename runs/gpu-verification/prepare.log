@@ -1,0 +1,36 @@
+C:\Users\ryans\source\repos\growing-transformer\.venv\Lib\site-packages\huggingface_hub\file_download.py:143: UserWarning: `huggingface_hub` cache-system uses symlinks by default to efficiently store duplicated files but your machine does not support them in C:\Users\ryans\.cache\huggingface\hub\datasets--roneneldan--TinyStories. Caching files will still work but in a degraded version that might require more space on your disk. This warning can be disabled by setting the `HF_HUB_DISABLE_SYMLINKS_WARNING` environment variable. For more details, see https://huggingface.co/docs/huggingface_hub/how-to-cache#limitations.
+To support symlinks on Windows, you either need to activate Developer Mode or to run Python as an administrator. In order to activate developer mode, see this article: https://docs.microsoft.com/en-us/windows/apps/get-started/enable-your-device-for-development
+  warnings.warn(message)
+
+
+
+{
+  "source": "roneneldan/TinyStories",
+  "revision": "f54c09fd23315a6f9c86f9dc80f725de7d8f9c64",
+  "license": "cdla-sharing-1.0",
+  "source_splits": [
+    "train",
+    "validation"
+  ],
+  "vocab_size": 2048,
+  "dtype": "uint16",
+  "dedup": "exact normalized-whitespace SHA256; no semantic dedup",
+  "splits": {
+    "train": {
+      "stories": 50000,
+      "tokens": 12405872,
+      "sha256": "ea31aae90a022218253d77cf1d5daa7f9bc0bbc77ca7adc28843e975c381c929"
+    },
+    "validation": {
+      "stories": 2000,
+      "tokens": 455280,
+      "sha256": "e8125594e2d34e9314caf8dbd0393a4cd5bd1aea3841ed8d75c8b94342ec904c"
+    },
+    "test": {
+      "stories": 2000,
+      "tokens": 457067,
+      "sha256": "6b8bba9c28c3bd6a97bb6ce42dd1ed3044301a5ed5ee2b659ebad39e5728d9b9"
+    }
+  },
+  "tokenizer_sha256": "993b44c419e0f25a43d433537b90df981c4565fac8444ea0ecdac09966c89080"
+}

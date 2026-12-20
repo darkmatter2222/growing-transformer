@@ -1,0 +1,33 @@
+{
+  "outcomes": [
+    {
+      "name": "noise/s17/small",
+      "status": "completed"
+    },
+    {
+      "name": "noise/s17/adaptive",
+      "status": "completed"
+    },
+    {
+      "name": "noise/s17/scheduled",
+      "status": "completed"
+    },
+    {
+      "name": "noise/s17/replay",
+      "status": "completed"
+    },
+    {
+      "name": "noise/s17/random_replay",
+      "status": "completed"
+    },
+    {
+      "name": "noise/s17/symmetric_replay",
+      "status": "completed"
+    },
+    {
+      "name": "noise/s17/final_static",
+      "status": "completed"
+    }
+  ],
+  "elapsed_seconds": 60.33989969990216
+}

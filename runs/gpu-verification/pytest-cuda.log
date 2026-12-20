@@ -1,0 +1,11 @@
+============================= test session starts =============================
+platform win32 -- Python 3.12.10, pytest-9.2.0, pluggy-1.7.0 -- C:\Users\ryans\source\repos\growing-transformer\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: C:\Users\ryans\source\repos\growing-transformer
+configfile: pyproject.toml
+testpaths: tests
+collecting ... collected 25 items / 24 deselected / 1 selected
+
+tests/test_model.py::test_bf16_growth_backward PASSED                    [100%]
+
+====================== 1 passed, 24 deselected in 1.00s =======================

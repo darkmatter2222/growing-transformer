@@ -1,0 +1,21 @@
+{
+  "python": "3.12.10",
+  "torch": "2.11.0+cu128",
+  "runtime": "12.8",
+  "device": "cuda",
+  "gpu": "NVIDIA GeForce RTX 5090",
+  "capability": [
+    12,
+    0
+  ],
+  "architectures": [
+    "sm_75",
+    "sm_80",
+    "sm_86",
+    "sm_90",
+    "sm_100",
+    "sm_120"
+  ],
+  "free_gb": 26.62555694580078,
+  "forward_backward_growth": "passed"
+}

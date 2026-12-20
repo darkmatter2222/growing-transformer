@@ -1,0 +1,24 @@
+[
+  {
+    "id": "H1",
+    "task": "tinystories",
+    "description": "Online growth improves final quality over the fixed seed architecture",
+    "status": "INCONCLUSIVE: exploratory/insufficient independent seeds or final test missing",
+    "n": 0,
+    "mean_loss_improvement": null,
+    "ci95": null,
+    "split": "validation",
+    "excluded": []
+  },
+  {
+    "id": "H3",
+    "task": "tinystories",
+    "description": "Chosen growth locations improve quality over budget-matched random locations",
+    "status": "INCONCLUSIVE: exploratory/insufficient independent seeds or final test missing",
+    "n": 0,
+    "mean_loss_improvement": null,
+    "ci95": null,
+    "split": "validation",
+    "excluded": []
+  }
+]

@@ -1,0 +1,6 @@
+step 5/30 loss=7.5736 widths=[32, 32, 32, 32] tok/s=856062 step-only ETA=0.0m
+step 10/30 loss=7.4426 widths=[32, 32, 32, 32] tok/s=847428 step-only ETA=0.0m
+step 15/30 loss=7.3028 widths=[32, 32, 32, 32] tok/s=884809 step-only ETA=0.0m
+step 20/30 loss=7.1809 widths=[32, 32, 32, 32] tok/s=912829 step-only ETA=0.0m
+step 25/30 loss=7.0271 widths=[32, 32, 32, 32] tok/s=798363 step-only ETA=0.0m
+step 30/30 loss=6.8252 widths=[32, 32, 32, 32] tok/s=724622 step-only ETA=0.0m

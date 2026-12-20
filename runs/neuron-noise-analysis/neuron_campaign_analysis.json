@@ -1,0 +1,219 @@
+{
+  "root": "runs\\neuron-noise",
+  "task": "noise",
+  "seeds": [
+    17
+  ],
+  "integrity": {
+    "statuses": {
+      "small": {
+        "completed": 1
+      },
+      "adaptive": {
+        "completed": 1
+      },
+      "scheduled": {
+        "completed": 1
+      },
+      "replay": {
+        "completed": 1
+      },
+      "random_replay": {
+        "completed": 1
+      },
+      "symmetric_replay": {
+        "completed": 1
+      },
+      "final_static": {
+        "completed": 1
+      }
+    },
+    "unique_data_manifests": 0,
+    "processed_token_mismatches": [
+      [
+        17,
+        "adaptive",
+        1638400
+      ],
+      [
+        17,
+        "final_static",
+        1638400
+      ],
+      [
+        17,
+        "random_replay",
+        1638400
+      ],
+      [
+        17,
+        "replay",
+        1638400
+      ],
+      [
+        17,
+        "scheduled",
+        1638400
+      ],
+      [
+        17,
+        "small",
+        1638400
+      ],
+      [
+        17,
+        "symmetric_replay",
+        1638400
+      ]
+    ],
+    "replay_matching": {
+      "17": {
+        "adaptive_splits": 31,
+        "replay": {
+          "splits": 31,
+          "birth_steps_match": true,
+          "parameter_tokens_match": true,
+          "specialization_entries": 30,
+          "sibling_distance": 0.003955739449399213
+        },
+        "random_replay": {
+          "splits": 31,
+          "birth_steps_match": true,
+          "parameter_tokens_match": true,
+          "specialization_entries": 30,
+          "sibling_distance": 0.00397074233001933,
+          "parent_overlap_with_adaptive": 0.0
+        },
+        "symmetric_replay": {
+          "splits": 31,
+          "birth_steps_match": true,
+          "parameter_tokens_match": true,
+          "specialization_entries": 0,
+          "sibling_distance": 0.0
+        }
+      }
+    }
+  },
+  "contrasts": {
+    "N1_small": {
+      "baseline": "small",
+      "n": 1,
+      "differences": [
+        -1.3709068298339844e-06
+      ],
+      "mean": -1.3709068298339844e-06,
+      "ci95": null,
+      "verdict": "INCONCLUSIVE: exploratory/insufficient independent seeds or final test missing",
+      "excluded": [],
+      "split": "validation"
+    },
+    "N2_random_replay": {
+      "baseline": "random_replay",
+      "n": 1,
+      "differences": [
+        1.0132789611816406e-06
+      ],
+      "mean": 1.0132789611816406e-06,
+      "ci95": null,
+      "verdict": "INCONCLUSIVE: exploratory/insufficient independent seeds or final test missing",
+      "excluded": [],
+      "split": "validation"
+    },
+    "N3_symmetric_replay": {
+      "baseline": "symmetric_replay",
+      "n": 1,
+      "differences": [
+        4.76837158203125e-07
+      ],
+      "mean": 4.76837158203125e-07,
+      "ci95": null,
+      "verdict": "INCONCLUSIVE: exploratory/insufficient independent seeds or final test missing",
+      "excluded": [],
+      "split": "validation"
+    },
+    "replay_exact": {
+      "baseline": "replay",
+      "n": 1,
+      "differences": [
+        0.0
+      ],
+      "mean": 0.0,
+      "ci95": null,
+      "verdict": "INCONCLUSIVE: exploratory/insufficient independent seeds or final test missing",
+      "excluded": [],
+      "split": "validation"
+    },
+    "scheduled": {
+      "baseline": "scheduled",
+      "n": 1,
+      "differences": [
+        9.834766387939453e-07
+      ],
+      "mean": 9.834766387939453e-07,
+      "ci95": null,
+      "verdict": "INCONCLUSIVE: exploratory/insufficient independent seeds or final test missing",
+      "excluded": [],
+      "split": "validation"
+    },
+    "N4_final_static": {
+      "pairs": [
+        {
+          "seed": 17,
+          "topology_equal": true,
+          "adaptive_test": null,
+          "final_static_test": null,
+          "adaptive_val": 5.531130760908127,
+          "final_static_val": 5.531027853488922,
+          "adaptive_parameter_tokens": 532866048000,
+          "final_static_parameter_tokens": 534929408000,
+          "adaptive_seconds": 6.249952600104734,
+          "final_static_seconds": 5.115485700080171
+        }
+      ],
+      "note": "descriptive; not token-matched; denser final graph is not an equivalent control"
+    }
+  },
+  "growth": {
+    "17": {
+      "splits": 31,
+      "first_split_step": 100,
+      "last_split_step": 400,
+      "final_widths": [
+        32,
+        37,
+        44,
+        46
+      ],
+      "cap_blocks": [],
+      "pending_final_birth": true,
+      "specialized_children": 30,
+      "max_birth_drift": 0.03125,
+      "mean_birth_drift": 0.017672631048387098,
+      "sibling_distance": 0.003955739449399213,
+      "live_neurons": 159,
+      "parameters": 326495,
+      "max_parameters_seen": 326495,
+      "splits_per_layer": {
+        "2": 12,
+        "3": 14,
+        "1": 5
+      },
+      "delta_norm_mean": 0.002059194849183162,
+      "delta_norm_max": 0.00265131494961679
+    }
+  },
+  "trigger_quality": {
+    "17": {
+      "checks": 40,
+      "checks_with_selection": 31,
+      "checks_skipped_no_qualifying_neuron": 9,
+      "selection_rate": 0.775,
+      "selected_events_missing_from_log": 0,
+      "selected_score_mean": 0.9235037321357429,
+      "eligible_pool_score_mean": 0.8697309759029596,
+      "selected_rank_among_pool_mean": 1.0,
+      "selected_score_percentile_mean": 1.0,
+      "selected_above_threshold_fraction": 1.0
+    }
+  }
+}

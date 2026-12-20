@@ -1,0 +1,41 @@
+{
+  "outcomes": [
+    {
+      "name": "tinystories/s17/adaptive",
+      "status": "completed"
+    },
+    {
+      "name": "tinystories/s17/threshold0.65",
+      "status": "completed"
+    },
+    {
+      "name": "tinystories/s17/threshold0.9",
+      "status": "completed"
+    },
+    {
+      "name": "tinystories/s17/cadence5",
+      "status": "completed"
+    },
+    {
+      "name": "tinystories/s17/cadence50",
+      "status": "completed"
+    },
+    {
+      "name": "tinystories/s17/noise0.0",
+      "status": "completed"
+    },
+    {
+      "name": "tinystories/s17/noise0.01",
+      "status": "completed"
+    },
+    {
+      "name": "tinystories/s17/two_splits",
+      "status": "completed"
+    },
+    {
+      "name": "tinystories/s17/dense_support",
+      "status": "completed"
+    }
+  ],
+  "elapsed_seconds": 376.13393879984505
+}

@@ -1,0 +1,25 @@
+{
+  "outcomes": [
+    {
+      "name": "tinystories/s17/width8",
+      "status": "completed"
+    },
+    {
+      "name": "tinystories/s17/width16",
+      "status": "completed"
+    },
+    {
+      "name": "tinystories/s17/width32",
+      "status": "completed"
+    },
+    {
+      "name": "tinystories/s17/width64",
+      "status": "completed"
+    },
+    {
+      "name": "tinystories/s17/width128",
+      "status": "completed"
+    }
+  ],
+  "elapsed_seconds": 57.97786909993738
+}

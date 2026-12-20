@@ -1,0 +1,41 @@
+[
+  {
+    "id": "N1",
+    "task": "tinystories",
+    "status": "NOT SUPPORTED at the preregistered practical-effect threshold",
+    "n": 5,
+    "split": "test",
+    "mean_improvement": 0.005436304211616516,
+    "ci95": [
+      0.0035600513219833374,
+      0.0071150511503219604
+    ],
+    "excluded": []
+  },
+  {
+    "id": "N2",
+    "task": "tinystories",
+    "status": "NOT SUPPORTED at the preregistered practical-effect threshold",
+    "n": 5,
+    "split": "test",
+    "mean_improvement": -0.0006298154592514038,
+    "ci95": [
+      -0.0038380295038223265,
+      0.0014953494071960449
+    ],
+    "excluded": []
+  },
+  {
+    "id": "N3",
+    "task": "tinystories",
+    "status": "NOT SUPPORTED at the preregistered practical-effect threshold",
+    "n": 5,
+    "split": "test",
+    "mean_improvement": -0.0004123687744140625,
+    "ci95": [
+      -0.004553273320198059,
+      0.002780604362487793
+    ],
+    "excluded": []
+  }
+]

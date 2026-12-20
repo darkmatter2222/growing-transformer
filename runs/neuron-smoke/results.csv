@@ -1,0 +1,5 @@
+run,task,seed,status,policy,validation_loss,validation_accuracy,test_loss,parameters,processed_tokens,parameter_tokens,elapsed_seconds,widths
+recall/s17/adaptive,recall,17,completed,adaptive,3.424441337585449,0.0,,3352,256,852352,0.5303783998824656,"[11, 13]"
+recall/s17/final_static,recall,17,completed,fixed,3.479954957962036,0.0,,3352,256,858112,0.36281080008484423,"[11, 13]"
+recall/s17/random_replay,recall,17,completed,random_replay,3.4244384765625,0.0,,3352,256,852352,0.45923769986256957,"[12, 12]"
+recall/s17/replay,recall,17,completed,replay,3.424441337585449,0.0,,3352,256,852352,0.4175243000499904,"[11, 13]"

@@ -1,0 +1,24 @@
+[
+  {
+    "id": "H1",
+    "task": "noise",
+    "description": "Online growth improves final quality over the fixed seed architecture",
+    "status": "NEGATIVE CONTROL: inspect H6; predictive growth gains are not expected",
+    "n": 0,
+    "mean_loss_improvement": null,
+    "ci95": null,
+    "split": "validation",
+    "excluded": []
+  },
+  {
+    "id": "H3",
+    "task": "noise",
+    "description": "Chosen growth locations improve quality over budget-matched random locations",
+    "status": "NEGATIVE CONTROL: inspect H6; predictive growth gains are not expected",
+    "n": 0,
+    "mean_loss_improvement": null,
+    "ci95": null,
+    "split": "validation",
+    "excluded": []
+  }
+]

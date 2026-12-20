@@ -1,0 +1,63 @@
+{
+  "jobs": 1,
+  "campaign_hours": 0.1,
+  "run_hours": 0.5,
+  "plan": [
+    {
+      "name": "recall/s17/adaptive",
+      "dependency": null,
+      "config": {
+        "task": "recall",
+        "data_dir": "data/tinystories",
+        "seed": 17,
+        "device": "cuda",
+        "precision": "bf16",
+        "vocab": 256,
+        "layers": 2,
+        "dim": 32,
+        "heads": 2,
+        "width": 8,
+        "widths": null,
+        "max_width": 24,
+        "seq_len": 32,
+        "pairs": 4,
+        "batch": 2,
+        "accumulation": 1,
+        "steps": 8,
+        "lr": 0.0006,
+        "lr_warmup": 50,
+        "weight_decay": 0.01,
+        "clip": 1.0,
+        "policy": "adaptive",
+        "initializer": "zero",
+        "increment": 4,
+        "check_every": 2,
+        "grow_after": 2,
+        "cooldown": 2,
+        "patience": 1,
+        "threshold": 0.0,
+        "min_gradient": 1e-12,
+        "ema": 0.0,
+        "probe_tokens": 64,
+        "split_noise": 0.01,
+        "replay": null,
+        "eval_every": 4,
+        "eval_batches": 1,
+        "log_every": 2,
+        "checkpoint_every": 4,
+        "max_hours": 1.0,
+        "max_parameters": 5000000,
+        "max_vram_gb": 28.0,
+        "threads": 1,
+        "shift_at": 0,
+        "shift_pairs": 16
+      }
+    }
+  ]
+}
+Launching recall/s17/adaptive
+step 2/8 loss=5.5280 widths=[12, 8] tok/s=588 step-only ETA=0.0m
+step 4/8 loss=5.5981 widths=[16, 8] tok/s=5945 step-only ETA=0.0m
+step 6/8 loss=5.5695 widths=[20, 8] tok/s=4353 step-only ETA=0.0m
+step 8/8 loss=5.5955 widths=[20, 12] tok/s=2652 step-only ETA=0.0m
+Report: runs\cuda-smoke\REPORT.md

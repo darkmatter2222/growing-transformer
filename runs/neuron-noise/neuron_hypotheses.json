@@ -1,0 +1,32 @@
+[
+  {
+    "id": "N1",
+    "task": "noise",
+    "status": "NEGATIVE CONTROL; inspect specificity, do not claim learnable signal",
+    "n": 1,
+    "split": "validation",
+    "mean_improvement": -1.3709068298339844e-06,
+    "ci95": null,
+    "excluded": []
+  },
+  {
+    "id": "N2",
+    "task": "noise",
+    "status": "NEGATIVE CONTROL; inspect specificity, do not claim learnable signal",
+    "n": 1,
+    "split": "validation",
+    "mean_improvement": 1.0132789611816406e-06,
+    "ci95": null,
+    "excluded": []
+  },
+  {
+    "id": "N3",
+    "task": "noise",
+    "status": "NEGATIVE CONTROL; inspect specificity, do not claim learnable signal",
+    "n": 1,
+    "split": "validation",
+    "mean_improvement": 4.76837158203125e-07,
+    "ci95": null,
+    "excluded": []
+  }
+]

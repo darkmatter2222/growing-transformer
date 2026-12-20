@@ -1,0 +1,21 @@
+{
+  "outcomes": [
+    {
+      "name": "recall/s17/adaptive",
+      "status": "completed"
+    },
+    {
+      "name": "recall/s17/replay",
+      "status": "completed"
+    },
+    {
+      "name": "recall/s17/random_replay",
+      "status": "completed"
+    },
+    {
+      "name": "recall/s17/final_static",
+      "status": "completed"
+    }
+  ],
+  "elapsed_seconds": 14.506044999929145
+}
