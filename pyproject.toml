@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "growing-transformer"
+version = "0.1.0"
+description = "Single-GPU experiments in online local transformer growth"
+requires-python = ">=3.11"
+dependencies = ["torch>=2.7,<3", "numpy>=1.26,<3", "matplotlib>=3.8,<4"]
+
+[project.optional-dependencies]
+data = ["datasets>=3,<4", "tokenizers>=0.21,<0.22", "huggingface-hub>=0.28,<1"]
+test = ["pytest>=8,<10"]
+
+[tool.setuptools.packages.find]
+include = ["growlab*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["cuda: requires a CUDA device"]

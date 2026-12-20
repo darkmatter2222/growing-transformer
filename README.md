@@ -182,6 +182,10 @@ guarantees identical training dynamics. An independent-age optimizer is a future
 Inspect a plan by omitting `--execute`. Jobs run **sequentially**, in fresh Python
 processes, with campaign and per-run wall-time limits. No unbounded Cartesian sweep.
 These limits are caps, not runtime estimates. Reports include deferred jobs.
+Suite presets are defined in `growlab/suite.py`; they do not read `configs/*.json`.
+For a tuned recipe, use `growlab.train --config ...` for each matched arm, or commit
+an explicit change to the suite presets before confirmation. Editing a single-run
+config does not silently change a suite.
 
 ### 1. Correctness and throughput calibration
 
