@@ -35,7 +35,7 @@ def build(root):
         test = json.loads((path.parent / "test.json").read_text()) if (path.parent / "test.json").exists() else None
         if test and test.get("step") != s["step"]:
             test = None  # stale finalization never supports a changed checkpoint
-        name = str(path.parent.relative_to(root))
+        name = str(path.parent.relative_to(root)).replace("\\", "/")
         row = {"run": name, "task": s["task"], "seed": s["seed"], "status": s["status"], "policy": s["policy"],
                "validation_loss": s["validation"]["loss"], "validation_accuracy": s["validation"]["accuracy"],
                "test_loss": test["loss"] if test else None, "parameters": s["parameters"],

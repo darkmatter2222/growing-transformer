@@ -1,0 +1,38 @@
+{
+  "H1": {
+    "baseline": "small",
+    "n_seeds": 5,
+    "mean_test_improvement_nats": 0.04057758152484894,
+    "per_seed_test_improvement": {
+      "109": 0.043,
+      "127": 0.0321,
+      "149": 0.0408,
+      "163": 0.0452,
+      "181": 0.0418
+    },
+    "ci95_crosscheck": [
+      0.036030009388923645,
+      0.04381784796714783
+    ],
+    "verdict_crosscheck": "SUPPORTED",
+    "gate": "interval lower bound > 0.02 nats over >=5 seeds"
+  },
+  "H3": {
+    "baseline": "random_replay",
+    "n_seeds": 5,
+    "mean_test_improvement_nats": -0.003417956829071045,
+    "per_seed_test_improvement": {
+      "109": -0.0145,
+      "127": -0.004,
+      "149": 0.0019,
+      "163": 0.004,
+      "181": -0.0046
+    },
+    "ci95_crosscheck": [
+      -0.009210830926895142,
+      0.0015703648328781127
+    ],
+    "verdict_crosscheck": "NOT SUPPORTED",
+    "gate": "interval lower bound > 0.02 nats over >=5 seeds"
+  }
+}

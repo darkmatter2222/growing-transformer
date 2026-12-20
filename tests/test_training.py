@@ -57,6 +57,19 @@ def test_partial_run_is_not_reported_as_success(tiny, tmp_path):
     assert "INCONCLUSIVE" in (tmp_path / "REPORT.md").read_text()
 
 
+def test_report_pairs_adaptive_with_baseline(tiny, tmp_path):
+    # Regression: report.py must recognize task/seed/adaptive names on every platform.
+    # Path.relative_to yields backslashes on Windows, so a literal "/adaptive" suffix
+    # check silently matched nothing and reported n=0 pairs despite valid runs.
+    run(tiny, tmp_path / "recall" / "s17" / "adaptive")
+    run(replace(tiny, policy="fixed"), tmp_path / "recall" / "s17" / "small")
+    build(tmp_path)
+    hypotheses = json.loads((tmp_path / "hypotheses.json").read_text())
+    h1 = next(h for h in hypotheses if h["id"] == "H1" and h["task"] == "recall")
+    assert h1["n"] == 1
+    assert h1["mean_loss_improvement"] is not None
+
+
 def test_verdict_requires_final_data_and_five_seeds():
     assert verdict([0.1] * 3, True)[0].startswith("INCONCLUSIVE")
     assert verdict([0.1] * 5, False)[0].startswith("INCONCLUSIVE")

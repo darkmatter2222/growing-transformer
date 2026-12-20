@@ -61,7 +61,7 @@ def main():
     runs = {}
     for summary_path in sorted(root.rglob("summary.json")):
         d = summary_path.parent
-        runs[str(d.relative_to(root))] = {
+        runs[str(d.relative_to(root)).replace("\\", "/")] = {
             "summary": json.loads(summary_path.read_text()),
             "config": json.loads((d / "config.json").read_text()),
             "events": load_jsonl(d / "events.jsonl"),
